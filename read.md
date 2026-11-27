@@ -276,3 +276,7 @@ Replaced the classroom door FBX with a low-poly asymmetric timber double door, f
 ### Round twin-tube classroom lights
 
 Revised all eight classroom fixtures with paired cylindrical tubes, rounded sockets and folded reflectors. Enabled emission on the tube material. Unity batch validation verified eight fixture instances and eight enabled lights. Blender source, FBX and preview are archived separately under RoundTubeRevision_v01. Play Mode visual review is pending.
+
+### Hallway seal Play Mode verification
+
+Automated input opened the notebook, crossed into world B, collected all five fragments, rotated and fitted them, and landed three timed hits to open the barrier. The capture positions the player near each target. See Docs/Previews/HallwaySeal-PlayMode.mp4 for the 14-second recording.

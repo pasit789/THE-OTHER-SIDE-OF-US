@@ -18,7 +18,11 @@ public sealed class DeskRepair : MonoBehaviour
     readonly GameObject[] fragments = new GameObject[FragmentCount];
     GameObject barrier;
     Material stone;
-    readonly Vector2[] slots = { new(340,150), new(428,150), new(516,150), new(384,235), new(472,235) };
+    GameObject sealArt;
+    Material plaster, exposed;
+    readonly Texture2D[] faces = new Texture2D[FragmentCount];
+    readonly Vector2[] slots = { new(404.135f,149.685f), new(462.185f,149.685f), new(511.730f,152.385f), new(503.225f,243.645f), new(403.865f,226.500f) };
+    readonly Vector2[] faceSizes = { new(108.270f,89.370f), new(75.870f,89.370f), new(108.540f,94.770f), new(125.550f,111.510f), new(107.730f,145.800f) };
     readonly Vector2[] tray = { new(60,145), new(143,145), new(225,145), new(98,246), new(190,246) };
     readonly int[] angles = { 90,0,90,0,90 };
     static readonly string[] marks = { "I","II","III","IV","V" };
@@ -43,6 +47,12 @@ public sealed class DeskRepair : MonoBehaviour
         var floor = GameObject.Find("Module 0,6").transform.Find("Floor");
         stone = floor.GetComponent<Renderer>().sharedMaterial;
         barrier = Block("Sealed masonry wall", new Vector3(0,1.8f,24), new Vector3(4,3.6f,.45f));
+        plaster = new Material(stone);
+        plaster.color = Color.white;
+        plaster.mainTexture = Resources.Load<Texture2D>("HallwaySeal/WallFace");
+        exposed = new Material(stone);
+        exposed.color = new Color(.40f,.41f,.37f);
+        sealArt = AttachArt(barrier, "SealPanel", Vector3.one);
         Vector3[] sites = {
             new(1,.25f,3), new(8.9f,.25f,8), new(23,.25f,4),
             new(31,.25f,19.5f), new(15,.25f,23)
@@ -50,7 +60,13 @@ public sealed class DeskRepair : MonoBehaviour
         for (int i=0; i<FragmentCount; i++)
         {
             fragments[i] = Block("Masonry fragment " + marks[i], sites[i], new Vector3(.7f,.42f,.48f));
-            fragments[i].transform.rotation = Quaternion.Euler(8, i*29, 6);
+            faces[i] = Resources.Load<Texture2D>("HallwaySeal/Face" + (i + 1));
+            AttachArt(fragments[i], "Shard" + (i + 1), Vector3.one);
+            fragments[i].GetComponent<Renderer>().enabled = false;
+            float height = .72f * faceSizes[i].y / faceSizes[i].x;
+            fragments[i].transform.localScale = new Vector3(.72f,height,.12f);
+            fragments[i].transform.position = new Vector3(sites[i].x,.065f,sites[i].z);
+            fragments[i].transform.rotation = Quaternion.Euler(90,i*29,0);
         }
         thai = Font.CreateDynamicFontFromOSFont("Tahoma",20);
         sound = gameObject.AddComponent<AudioSource>();
@@ -60,6 +76,25 @@ public sealed class DeskRepair : MonoBehaviour
         knock = AudioClip.Create("Stone knock",samples.Length,1,22050,false);
         knock.SetData(samples,0);
         Refresh();
+    }
+    GameObject AttachArt(GameObject parent, string assetName, Vector3 size)
+    {
+        var model = Instantiate(Resources.Load<GameObject>("HallwaySeal/" + assetName));
+        var surfaces = model.GetComponentsInChildren<MeshRenderer>();
+        Bounds bounds = surfaces[0].bounds;
+        foreach (var surface in surfaces)
+        {
+            bounds.Encapsulate(surface.bounds);
+            var materials = surface.sharedMaterials;
+            for (int i=0; i<materials.Length; i++)
+                materials[i] = materials[i].name.Contains("cement") ? exposed : plaster;
+            surface.sharedMaterials = materials;
+        }
+        model.transform.SetParent(parent.transform,false);
+        var scale = new Vector3(size.x/bounds.size.x,size.y/bounds.size.y,size.z/bounds.size.z);
+        model.transform.localScale = Vector3.Scale(model.transform.localScale,scale);
+        model.transform.localPosition -= Vector3.Scale(bounds.center,scale);
+        return model;
     }
     GameObject Block(string label,Vector3 pos,Vector3 size)
     {
@@ -74,6 +109,8 @@ public sealed class DeskRepair : MonoBehaviour
     {
         for (int i=0; i<FragmentCount; i++)
             fragments[i].SetActive(PrototypeProgress.OtherWorld && (collected & (1<<i)) == 0);
+        sealArt.SetActive(PrototypeProgress.OtherWorld);
+        barrier.GetComponent<Renderer>().enabled = !PrototypeProgress.OtherWorld;
         barrier.SetActive(nails<3);
     }
     public bool HandleInput(Keyboard keys)
@@ -134,11 +171,6 @@ public sealed class DeskRepair : MonoBehaviour
     }
 
     float Beat() => Mathf.PingPong((Time.unscaledTime - start) * sweepSpeeds[nails], 1);
-    static Rect Shape(Vector2 p,int angle)
-    {
-        Vector2 size=angle%180==0 ? new Vector2(66,36) : new Vector2(36,66);
-        return new Rect(p-size/2,size);
-    }
     void Drag()
     {
         var mouse=Mouse.current;
@@ -147,7 +179,7 @@ public sealed class DeskRepair : MonoBehaviour
         pointer=(new Vector2(pos.x,Screen.height-pos.y)-Origin)/Scale;
         if(mouse.leftButton.wasPressedThisFrame)
             for(int i=0;i<FragmentCount;i++)
-                if((fitted & (1<<i))==0 && Shape(tray[i],angles[i]).Contains(pointer)) dragging=i;
+                if((fitted & (1<<i))==0 && new Rect(tray[i]-Vector2.one*33,Vector2.one*66).Contains(pointer)) dragging=i;
         if(dragging<0)return;
         if(mouse.rightButton.wasPressedThisFrame) angles[dragging]=(angles[dragging]+90)%180;
         if(!mouse.leftButton.wasReleasedThisFrame)return;
@@ -203,20 +235,25 @@ public sealed class DeskRepair : MonoBehaviour
         {
             for(int i=0;i<FragmentCount;i++)
             {
-                Rect slot = Shape(slots[i],90*(i%2));
-                Fill(slot,new Color(.32f,.38f,.40f));
-                GUI.Label(slot,marks[i],style);
+                var rect = new Rect(slots[i]-faceSizes[i]/2,faceSizes[i]);
+                var color = GUI.color;
+                GUI.color = new Color(.32f,.35f,.32f);
+                GUI.DrawTexture(rect,faces[i]);
+                GUI.color = color;
             }
             for(int i=0;i<FragmentCount;i++)
             {
                 bool fixedPiece=(fitted & (1<<i))!=0;
-                var rect=Shape(fixedPiece?slots[i]:dragging==i?pointer:tray[i],fixedPiece?90*(i%2):angles[i]);
-                Fill(rect,fixedPiece?new Color(.47f,.64f,.41f):new Color(.48f,.50f,.54f));
-                GUI.Label(rect,marks[i],style);
+                Vector2 center = fixedPiece ? slots[i] : dragging==i ? pointer : tray[i];
+                Vector2 size = fixedPiece || dragging==i ? faceSizes[i] : faceSizes[i]*(65f/Mathf.Max(faceSizes[i].x,faceSizes[i].y));
+                var matrix = GUI.matrix;
+                GUIUtility.RotateAroundPivot(fixedPiece ? 0 : angles[i]-(i%2)*90, center);
+                GUI.DrawTexture(new Rect(center-size/2,size),faces[i]);
+                GUI.matrix=matrix;
             }
         }
         GUI.Label(new Rect(10,310,600,46),feedback+"    Esc  พักการซ่อม",style);
         GUI.matrix=previous;
     }
-    void OnDestroy(){ if(thai) Destroy(thai); if(knock) Destroy(knock); }
+    void OnDestroy(){ if(plaster) Destroy(plaster); if(exposed) Destroy(exposed); if(thai) Destroy(thai); if(knock) Destroy(knock); }
 }
