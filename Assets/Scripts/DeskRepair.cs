@@ -63,8 +63,8 @@ public sealed class DeskRepair : MonoBehaviour
             faces[i] = Resources.Load<Texture2D>("HallwaySeal/Face" + (i + 1));
             AttachArt(fragments[i], "Shard" + (i + 1), Vector3.one);
             fragments[i].GetComponent<Renderer>().enabled = false;
-            float height = .72f * faceSizes[i].y / faceSizes[i].x;
-            fragments[i].transform.localScale = new Vector3(.72f,height,.12f);
+            float height = .45f * faceSizes[i].y / faceSizes[i].x;
+            fragments[i].transform.localScale = new Vector3(.45f,height,.08f);
             fragments[i].transform.position = new Vector3(sites[i].x,.065f,sites[i].z);
             fragments[i].transform.rotation = Quaternion.Euler(90,i*29,0);
         }
@@ -131,7 +131,7 @@ public sealed class DeskRepair : MonoBehaviour
                 }
                 else feedback="พลาดจังหวะ ลองเคาะอีกครั้ง";
             }
-            else if(fitted!=Complete) Drag();
+
             return true;
         }
         prompt=null;
@@ -173,16 +173,14 @@ public sealed class DeskRepair : MonoBehaviour
     float Beat() => Mathf.PingPong((Time.unscaledTime - start) * sweepSpeeds[nails], 1);
     void Drag()
     {
-        var mouse=Mouse.current;
-        if(mouse==null)return;
-        var pos=mouse.position.ReadValue();
-        pointer=(new Vector2(pos.x,Screen.height-pos.y)-Origin)/Scale;
-        if(mouse.leftButton.wasPressedThisFrame)
+        var input = Event.current;
+        pointer = input.mousePosition;
+        if(input.type == EventType.MouseDown && input.button == 0)
             for(int i=0;i<FragmentCount;i++)
                 if((fitted & (1<<i))==0 && new Rect(tray[i]-Vector2.one*33,Vector2.one*66).Contains(pointer)) dragging=i;
         if(dragging<0)return;
-        if(mouse.rightButton.wasPressedThisFrame) angles[dragging]=(angles[dragging]+90)%180;
-        if(!mouse.leftButton.wasReleasedThisFrame)return;
+        if(input.type == EventType.MouseDown && input.button == 1) angles[dragging]=(angles[dragging]+90)%180;
+        if(input.type != EventType.MouseUp || input.button != 0)return;
         if(Vector2.Distance(pointer,slots[dragging])<32 && angles[dragging]==(dragging%2)*90)
         {
             fitted |= 1<<dragging;
@@ -222,6 +220,7 @@ public sealed class DeskRepair : MonoBehaviour
         Fill(new Rect(0,0,Screen.width,Screen.height),new Color(.03f,.04f,.05f,.92f));
         var previous=GUI.matrix;
         GUI.matrix=Matrix4x4.TRS(Origin,Quaternion.identity,new Vector3(Scale,Scale,1));
+        if (fitted != Complete) Drag();
         Fill(new Rect(0,0,Width,Height),new Color(.14f,.18f,.19f));
         GUI.Label(new Rect(10,8,600,45),fitted==Complete?"เคาะปลดผนึก   "+nails+" / 3":"ประกอบเศษกำแพงตามรอยสลัก",style);
         GUI.Label(new Rect(5,54,610,40),fitted==Complete?"กด Space เมื่อขีดสีขาวอยู่ในช่องสีเขียว":"ลากเศษกำแพงด้วยคลิกซ้าย • คลิกขวาขณะลากเพื่อหมุน",style);
@@ -247,7 +246,11 @@ public sealed class DeskRepair : MonoBehaviour
                 Vector2 center = fixedPiece ? slots[i] : dragging==i ? pointer : tray[i];
                 Vector2 size = fixedPiece || dragging==i ? faceSizes[i] : faceSizes[i]*(65f/Mathf.Max(faceSizes[i].x,faceSizes[i].y));
                 var matrix = GUI.matrix;
-                GUIUtility.RotateAroundPivot(fixedPiece ? 0 : angles[i]-(i%2)*90, center);
+                // Rotate in panel coordinates before applying the viewport scale.
+                float rotation = fixedPiece ? 0 : angles[i] - (i % 2) * 90;
+                GUI.matrix = matrix * Matrix4x4.Translate(center)
+                    * Matrix4x4.Rotate(Quaternion.Euler(0, 0, rotation))
+                    * Matrix4x4.Translate(-center);
                 GUI.DrawTexture(new Rect(center-size/2,size),faces[i]);
                 GUI.matrix=matrix;
             }
