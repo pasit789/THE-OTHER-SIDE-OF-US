@@ -280,3 +280,21 @@ Revised all eight classroom fixtures with paired cylindrical tubes, rounded sock
 ### Hallway seal Play Mode verification
 
 Automated input opened the notebook, crossed into world B, collected all five fragments, rotated and fitted them, and landed three timed hits to open the barrier. The capture positions the player near each target. See Docs/Previews/HallwaySeal-PlayMode.mp4 for the 14-second recording.
+
+### Library assets — 2026-12-02
+
+Created eight low-poly library assets in Blender with the existing classroom wood/metal materials: empty and filled shelves, book row, single book, stacked books, reading table, bookend and borrowing-card box. Blender source and FBX exports are stored separately under D:\Blender\THE OTHER SIDE OF US in LibraryLowPoly_v01 folders. All eight FBXs passed Blender reimport checks; the review render was visually inspected. See Docs/LibraryAssets.md for dimensions and validation. Unity integration and GitHub publication are pending.
+
+Progress-board update is pending: the available browser reached "Sign in required" at the existing progress website. The previously used Brave browser was not connected. Once the original browser profile is available, record library modeling/export as complete and Unity placement/testing as pending; do not mark the entire library scene complete.
+
+### Library Unity integration — 2026-12-02
+
+Imported the eight library models with URP materials and placed seven shelf modules, the reading table and five props in Hallway_Prototype. Original greybox furniture is preserved inactive. Automated Play Mode traversal passed 16 waypoints through the entrance and aisle to the table and back in worlds A and B. The start was staged near the entrance; actual movement and collision were used after that. Notebook placement passed; notebook menu input and the full route from classroom were not retested. See Docs/LibraryAssets.md and Docs/Previews/Library-WorldA.png / Library-WorldB.png. GitHub push is pending.
+
+Pending progress-board update supersedes the earlier pending placement status: modeling and Unity placement are complete locally, automated library route testing passed, full manual playtest remains pending. The board still requires authentication in the available browser.
+
+### Library follow-up verification — 2026-12-04
+
+Completed the graphical automated route from the authored classroom spawn through its door to the hallway/library and back through the classroom door, without test teleportation. Six notebook menu interactions passed, including first/repeat labels, cancellation and switching; Q remained disabled. World state and classroom return spawn were preserved. The test uses simulated keyboard input through existing handlers and real movement/collision, not manual play. Rooftop and the wall puzzle were not rerun. Evidence is saved in Docs/Previews/Library-JourneyCheck.txt.
+
+The original Brave profile restored progress-board access; the earlier authentication blocker is resolved. A Blender source backup is included under Art/Library/Blend. This change includes the library kit and the previously requested Inspector-editable dialogue fields. The pre-existing Tube phosphor.mat working-copy change is intentionally excluded from publication.

@@ -8,6 +8,11 @@ public class ClassroomPrototype : MonoBehaviour
     [SerializeField] private Light sun;
     [SerializeField] private GameObject clue;
     [SerializeField] private Renderer floor;
+    [Header("Dialogue Text")]
+    [SerializeField, TextArea(2, 5)] private string notebookLine = "โน้ตบนโต๊ะ — ถ้าเธอได้ยินฉัน ฝากข้อความไว้ตรงนี้ได้ไหม?";
+    [SerializeField, TextArea(2, 5)] private string studentLine = "นักเรียน — โต๊ะตัวเดิมอาจมีบางอย่างต่างออกไป เมื่อมองจากอีกโลก";
+    [SerializeField, TextArea(2, 5)] private string otherWorldReply = "ข้อความจากอีกโลก — ฉันเห็นข้อความแล้ว ขอบคุณที่ยังไม่ลืมกัน";
+
     private PrototypeThirdPerson movement;
     private bool otherWorld;
     private Light[] ceilingLights;
@@ -193,10 +198,13 @@ public class ClassroomPrototype : MonoBehaviour
         float width=Mathf.Min(Screen.width-40,850);
         var area=new Rect((Screen.width-width)/2,Screen.height-270,width,250);
         GUI.Box(area,"");
-        string line=dialogue==1?"โน้ตบนโต๊ะ — ถ้าเธอได้ยินฉัน ฝากข้อความไว้ตรงนี้ได้ไหม?":
-            dialogue==2?"คุณเขียนว่า ‘ฉันยังอยู่ตรงนี้’ ลองสลับโลกเพื่อค้นหาคำตอบ":
-            dialogue==3?"นักเรียน — โต๊ะตัวเดิมอาจมีบางอย่างต่างออกไป เมื่อมองจากอีกโลก":
-            "ข้อความจากอีกโลก — ฉันเห็นข้อความแล้ว ขอบคุณที่ยังไม่ลืมกัน";
+        string line = dialogue switch
+        {
+            1 => notebookLine,
+            2 => "คุณเขียนว่า ‘ฉันยังอยู่ตรงนี้’ ลองสลับโลกเพื่อค้นหาคำตอบ",
+            3 => studentLine,
+            _ => otherWorldReply
+        };
         GUI.Label(new Rect(area.x+20,area.y+20,width-40,125),line,textStyle);
         if(GUI.Button(new Rect(area.x+20,area.y+150,width/2-30,75),dialogue==1?"1 — "+notebookChoice:"1 — เข้าใจแล้ว",buttonStyle)) Choose(1);
         if(GUI.Button(new Rect(area.x+width/2+10,area.y+150,width/2-30,75),dialogue==1?"2 — ปิดสมุด":"2 — กลับไปสำรวจ",buttonStyle)) Choose(2);

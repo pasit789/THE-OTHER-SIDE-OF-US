@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 public class HallwayPlayer : MonoBehaviour
 {
     [SerializeField] private Transform playerCamera;
+    [Header("Dialogue Text")]
+    [SerializeField, TextArea(2, 5)] private string notebookLine = "มีรอยเขียนจาง ๆ อยู่อีกด้านของหน้านี้";
+
     private CharacterController controller;
     private PrototypeThirdPerson movement;
     private bool otherWorld;
@@ -157,12 +160,14 @@ public class HallwayPlayer : MonoBehaviour
             if (notebookText == null)
             {
                 var font = Font.CreateDynamicFontFromOSFont(new[]{"Tahoma","Arial"}, 20);
-                notebookText = new GUIStyle(GUI.skin.label){ font = font, fontSize = 20 };
+                notebookText = new GUIStyle(GUI.skin.label){ font = font, fontSize = 20, wordWrap = true };
                 notebookButton = new GUIStyle(GUI.skin.button){ font = font, fontSize = 20 };
             }
             float width = Mathf.Min(680, Screen.width - 32);
-            GUILayout.BeginArea(new Rect((Screen.width-width)/2,Screen.height-140,width,120),GUI.skin.box);
-            GUILayout.Label("มีรอยเขียนจาง ๆ อยู่อีกด้านของหน้านี้", notebookText);
+            float textHeight = notebookText.CalcHeight(new GUIContent(notebookLine), width - 16);
+            float height = Mathf.Max(120, textHeight + 52);
+            GUILayout.BeginArea(new Rect((Screen.width - width) / 2, Screen.height - height - 20, width, height), GUI.skin.box);
+            GUILayout.Label(notebookLine, notebookText);
             GUILayout.BeginHorizontal();
             if (GUILayout.Button(notebookChoice, notebookButton)) CloseNotebook(true);
             if (GUILayout.Button("ปิดสมุด", notebookButton)) CloseNotebook(false);

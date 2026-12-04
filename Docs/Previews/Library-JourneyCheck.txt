@@ -1,0 +1,35 @@
+Started at authored classroom spawn (0.00, 0.10, -5.00)
+Walk Classroom_Prototype (1.19, 0.08, -5.00)
+Walk Classroom_Prototype (1.30, 0.08, -1.12)
+Notebook Note: พลิกไปอีกหน้า / Digit2 / world B=False
+Notebook Note: ข้ามไปอีกโลก / Digit1 / world B=True
+Notebook Note: กลับโลกเดิม / Digit2 / world B=True
+Q does not switch world
+Walk Classroom_Prototype (1.30, 0.08, -4.88)
+Walk Classroom_Prototype (4.49, 0.08, -5.48)
+Door travel Door
+Walk Hallway_Prototype (-0.03, 0.08, 3.89)
+Walk Hallway_Prototype (7.89, 0.08, 4.00)
+Walk Hallway_Prototype (8.00, 0.08, 11.88)
+Walk Hallway_Prototype (15.87, 0.08, 12.00)
+Walk Hallway_Prototype (16.00, 0.08, 23.88)
+Walk Hallway_Prototype (16.00, 0.08, 27.38)
+Walk Hallway_Prototype (17.88, 0.08, 27.49)
+Walk Hallway_Prototype (18.00, 0.08, 34.47)
+Walk Hallway_Prototype (18.89, 0.08, 34.59)
+Notebook World notebook: กลับโลกเดิม / Digit1 / world B=False
+Notebook World notebook: ข้ามไปอีกโลก / Digit2 / world B=False
+Q does not switch world
+Notebook World notebook: ข้ามไปอีกโลก / Digit1 / world B=True
+Walk Hallway_Prototype (18.13, 0.08, 34.60)
+Walk Hallway_Prototype (18.00, 0.08, 27.61)
+Walk Hallway_Prototype (16.12, 0.08, 27.51)
+Walk Hallway_Prototype (16.00, 0.08, 24.12)
+Walk Hallway_Prototype (16.00, 0.08, 12.13)
+Walk Hallway_Prototype (8.13, 0.08, 12.00)
+Walk Hallway_Prototype (8.00, 0.08, 4.12)
+Walk Hallway_Prototype (0.11, 0.08, 4.00)
+Walk Hallway_Prototype (-0.76, 0.08, 1.12)
+Door travel Classroom 201
+Classroom return spawn and world persistence
+JOURNEY_PASS: classroom-library-classroom, notebook choices, Q disabled, no player teleports
