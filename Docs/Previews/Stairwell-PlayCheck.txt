@@ -1,0 +1,1 @@
+PASS: staged at hallway stair approach; real movement motor ascended 12 steps, trigger faded to rooftop, walked through access door back to landing, descended to hallway. World A only. Puzzle and full classroom route not replayed.

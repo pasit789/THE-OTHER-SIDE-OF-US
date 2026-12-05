@@ -300,3 +300,9 @@ Completed the graphical automated route from the authored classroom spawn throug
 The original Brave profile restored progress-board access; the earlier authentication blocker is resolved. A Blender source backup is included under Art/Library/Blend. This change includes the library kit and the previously requested Inspector-editable dialogue fields. The pre-existing Tube phosphor.mat working-copy change is intentionally excluded from publication.
 
 Published the library implementation and verification evidence to GitHub main at c9d3213. Updated the existing library progress row with the full test result and commit link, then reloaded the page and verified persistence on 2026-12-04. Earlier pending progress-board and publication notes for the library are resolved.
+
+## 2026-12-05 — Stairwell and rooftop access assets
+Created three Blender/FBX assets and integrated them into Hallway_Prototype and Rooftop_Prototype. Preserved greybox objects inactive, existing gameplay and unrelated Tube phosphor.mat edits. Details and verification scope: Docs/StairwellAssets.md. Local changes only; no GitHub push requested for this task.
+
+## 2026-12-05 — Rooftop garden dressing
+Added low-poly garden planters, four benches, pergola, safety fencing, paving seams and service props directly in Unity. Details: Docs/RooftopDecor.md. Play Mode passed 16 walking waypoints across worlds A/B, notebook placement, and the stair/door round trip in world A. Updated and verified the existing progress-board row. Human playtest pending; no commit or push performed.

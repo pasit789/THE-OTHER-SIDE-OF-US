@@ -1,0 +1,1 @@
+PASS: 16 walking waypoints in A/B using the gameplay motor; notebook bench height; no falling. World switching called through TrySwitchWorld, not the notebook menu. Human playtest pending.
