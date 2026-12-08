@@ -18,6 +18,45 @@ public class ClassroomPrototype : MonoBehaviour
     private Light[] ceilingLights;
     private Color[] ceilingColors;
     private float[] ceilingIntensities;
+    // Offsets in metres from the authored chairs. The centre aisle stays clear.
+    private static readonly (int chair, Vector3 offset, float yaw, float roll)[] displacedChairs =
+    {
+        (5, new Vector3(-.85f, 0, -.40f), 41, 0),
+        (10, new Vector3(-1.15f, 0, -.25f), -56, 90),
+        (8, new Vector3(-.30f, 0, -.62f), 29, 0),
+        (1, new Vector3(-.95f, 0, -.28f), 68, 0),
+        (6, new Vector3(.38f, 0, -.56f), -30, 0),
+        (13, new Vector3(.95f, 0, -.38f), -65, -90),
+        (14, new Vector3(.54f, 0, -.30f), -32, 0)
+    };
+    private readonly (Transform chair, Pose original, Pose displaced)[] chairPoses =
+        new (Transform, Pose, Pose)[displacedChairs.Length];
+
+    private void CaptureChairPoses()
+    {
+        var roots = gameObject.scene.GetRootGameObjects();
+        for (int i = 0; i < displacedChairs.Length; i++)
+        {
+            var layout = displacedChairs[i];
+            var root = System.Array.Find(roots, item => item.name == $"Student chair {layout.chair}");
+            if (!root) continue;
+            var chair = root.transform;
+            var original = new Pose(chair.position, chair.rotation);
+            var displaced = new Pose(original.position + layout.offset,
+                Quaternion.Euler(0, layout.yaw, layout.roll) * original.rotation);
+            if (layout.roll != 0)
+            {
+                chair.SetPositionAndRotation(displaced.position, displaced.rotation);
+                float bottom = float.PositiveInfinity;
+                foreach (var part in root.GetComponentsInChildren<Renderer>())
+                    if (part.enabled) bottom = Mathf.Min(bottom, part.bounds.min.y);
+                if (!float.IsPositiveInfinity(bottom)) displaced.position.y += original.position.y - bottom;
+                chair.SetPositionAndRotation(original.position, original.rotation);
+            }
+            chairPoses[i] = (chair, original, displaced);
+        }
+    }
+
     private int dialogue;
     private string notebookChoice;
     private static bool messageSent;
@@ -32,6 +71,7 @@ public class ClassroomPrototype : MonoBehaviour
     {
         if (player == null) BuildClassroom();
         otherWorld = PrototypeProgress.OtherWorld;
+        CaptureChairPoses();
         movement = PrototypeThirdPerson.Attach(player, view);
         var lighting = GameObject.Find("Classroom ceiling lights");
         ceilingLights = lighting != null ? lighting.GetComponentsInChildren<Light>() : System.Array.Empty<Light>();
@@ -131,6 +171,12 @@ public class ClassroomPrototype : MonoBehaviour
 
     private void ApplyWorld()
     {
+        foreach (var entry in chairPoses)
+        {
+            if (!entry.chair) continue;
+            var pose = otherWorld ? entry.displaced : entry.original;
+            entry.chair.SetPositionAndRotation(pose.position, pose.rotation);
+        }
         if (ceilingLights != null)
         {
             for (int i = 0; i < ceilingLights.Length; i++)

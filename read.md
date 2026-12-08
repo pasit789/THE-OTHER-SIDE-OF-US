@@ -306,3 +306,18 @@ Created three Blender/FBX assets and integrated them into Hallway_Prototype and 
 
 ## 2026-12-05 — Rooftop garden dressing
 Added low-poly garden planters, four benches, pergola, safety fencing, paving seams and service props directly in Unity. Details: Docs/RooftopDecor.md. Play Mode passed 16 walking waypoints across worlds A/B, notebook placement, and the stair/door round trip in world A. Updated and verified the existing progress-board row. Human playtest pending; no commit or push performed.
+
+## 2026-12-06 — Blender rooftop garden replacement
+Authored ten reusable low-poly models and replaced the temporary Unity decoration at the existing positions. Reused school wood and stairwell materials. Blender source and FBX exports are stored separately under D:/Blender/THE OTHER SIDE OF US, with a source backup under Art/RooftopGarden/Blend. FBX re-import passed all ten models; Unity imported scale/material checks and 16 movement waypoints in A/B passed. Progress board updated and verified. See Docs/RooftopGardenAssets.md. Local only; not pushed.
+
+## 2026-12-08 — Virginia visual reference
+
+Use [Virginia by Variable State](https://www.variablestate.com/projects/virginia) as a reference for painterly lighting, color and cinematic framing. Keep the stylized low-poly geometry and Thai school setting.
+
+- World A uses warm afternoon light, cream walls and tea-colored wood. World B shifts toward cool blue-gray with longer shadows. Keep doors, notebooks and puzzle fragments readable from the third-person camera.
+- Opening encounter concept A1 is a faded olive school backpack that walks on its straps. Simplify fabric wear and use a clear crouch before the lunge to telegraph the attack.
+- Loneliness boss concept B1 uses a blue-gray plaster mask with knitted brows, downcast eyes, pressed lips and a crack below one eye. Introduce the boss alone on the rooftop bench in a wide shot, then move closer as it looks up.
+- First visual test: compare the same rooftop bench shot in Worlds A and B. Check the mood, the route and which objects stand out from the gameplay camera. This is an art direction note. The lighting test is pending.
+
+### World B classroom staging
+Seven existing chairs along the outer desk rows shift when the notebook changes worlds. Two chairs tip onto their sides. The central notebook desk and the route to the hallway door retain their authored positions. Returning to World A restores the chairs.

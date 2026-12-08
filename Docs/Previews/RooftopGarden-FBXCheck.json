@@ -1,0 +1,52 @@
+[
+  {
+    "asset": "FlowerPot.fbx",
+    "vertices": 408,
+    "polygons": 516
+  },
+  {
+    "asset": "FlowerTrough.fbx",
+    "vertices": 724,
+    "polygons": 956
+  },
+  {
+    "asset": "GardenBench.fbx",
+    "vertices": 392,
+    "polygons": 322
+  },
+  {
+    "asset": "GardenFencePanel.fbx",
+    "vertices": 840,
+    "polygons": 524
+  },
+  {
+    "asset": "GardenPergola.fbx",
+    "vertices": 456,
+    "polygons": 494
+  },
+  {
+    "asset": "RoofPaver.fbx",
+    "vertices": 24,
+    "polygons": 26
+  },
+  {
+    "asset": "RooftopBin.fbx",
+    "vertices": 104,
+    "polygons": 98
+  },
+  {
+    "asset": "RooftopVent.fbx",
+    "vertices": 168,
+    "polygons": 182
+  },
+  {
+    "asset": "TankLadder.fbx",
+    "vertices": 160,
+    "polygons": 100
+  },
+  {
+    "asset": "WateringCan.fbx",
+    "vertices": 156,
+    "polygons": 94
+  }
+]
