@@ -8,6 +8,9 @@ public class HallwayPlayer : MonoBehaviour
     [Header("Dialogue Text")]
     [SerializeField, TextArea(2, 5)] private string notebookLine = "มีรอยเขียนจาง ๆ อยู่อีกด้านของหน้านี้";
 
+    [SerializeField] private GameObject worldBScenery;
+    [SerializeField] private GameObject[] worldAGardenProps;
+
     private CharacterController controller;
     private PrototypeThirdPerson movement;
     private bool otherWorld;
@@ -86,6 +89,11 @@ public class HallwayPlayer : MonoBehaviour
 
     private void ApplyWorld()
     {
+        if (worldBScenery) worldBScenery.SetActive(otherWorld);
+        if (worldAGardenProps != null)
+            foreach (var prop in worldAGardenProps)
+                if (prop) prop.SetActive(!otherWorld);
+
         for (int i = 0; i < sceneLights.Length; i++)
         {
             if (sceneLights[i] == null) continue;

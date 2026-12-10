@@ -17675,6 +17675,38 @@ Transform:
   - {fileID: 61451866}
   m_Father: {fileID: 212764054}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1239503151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1239503152}
+  m_Layer: 0
+  m_Name: Mounted school clock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1239503152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239503151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 3.48, z: 12.84}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1362057549}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1243756197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19192,6 +19224,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1362057548
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1239503152}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+      propertyPath: m_Name
+      value: SchoolWallClock
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+--- !u!4 &1362057549 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f65c18aeea3e2f4fa75de1030caba40, type: 3}
+  m_PrefabInstance: {fileID: 1362057548}
+  m_PrefabAsset: {fileID: 0}
 --- !u!21 &1366702792
 Material:
   serializedVersion: 8
@@ -21890,6 +21984,9 @@ MonoBehaviour:
   sun: {fileID: 178076527}
   clue: {fileID: 394863606}
   floor: {fileID: 751256254}
+  notebookLine: "\u0E42\u0E19\u0E49\u0E15\u0E1A\u0E19\u0E42\u0E15\u0E4A\u0E30 \u2014 \u0E16\u0E49\u0E32\u0E40\u0E18\u0E2D\u0E44\u0E14\u0E49\u0E22\u0E34\u0E19\u0E09\u0E31\u0E19 \u0E1D\u0E32\u0E01\u0E02\u0E49\u0E2D\u0E04\u0E27\u0E32\u0E21\u0E44\u0E27\u0E49\u0E15\u0E23\u0E07\u0E19\u0E35\u0E49\u0E44\u0E14\u0E49\u0E44\u0E2B\u0E21?"
+  studentLine: "\u0E19\u0E31\u0E01\u0E40\u0E23\u0E35\u0E22\u0E19 \u2014 \u0E42\u0E15\u0E4A\u0E30\u0E15\u0E31\u0E27\u0E40\u0E14\u0E34\u0E21\u0E2D\u0E32\u0E08\u0E21\u0E35\u0E1A\u0E32\u0E07\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E15\u0E48\u0E32\u0E07\u0E2D\u0E2D\u0E01\u0E44\u0E1B \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E21\u0E2D\u0E07\u0E08\u0E32\u0E01\u0E2D\u0E35\u0E01\u0E42\u0E25\u0E01"
+  otherWorldReply: "\u0E02\u0E49\u0E2D\u0E04\u0E27\u0E32\u0E21\u0E08\u0E32\u0E01\u0E2D\u0E35\u0E01\u0E42\u0E25\u0E01 \u2014 \u0E09\u0E31\u0E19\u0E40\u0E2B\u0E47\u0E19\u0E02\u0E49\u0E2D\u0E04\u0E27\u0E32\u0E21\u0E41\u0E25\u0E49\u0E27 \u0E02\u0E2D\u0E1A\u0E04\u0E38\u0E13\u0E17\u0E35\u0E48\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E25\u0E37\u0E21\u0E01\u0E31\u0E19"
 --- !u!4 &1554689890
 Transform:
   m_ObjectHideFlags: 0
@@ -31608,3 +31705,4 @@ SceneRoots:
   - {fileID: 9100000393}
   - {fileID: 212764054}
   - {fileID: 165830032}
+  - {fileID: 1239503152}

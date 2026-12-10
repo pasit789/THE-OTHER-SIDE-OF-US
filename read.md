@@ -321,3 +321,9 @@ Use [Virginia by Variable State](https://www.variablestate.com/projects/virginia
 
 ### World B classroom staging
 Seven existing chairs along the outer desk rows shift when the notebook changes worlds. Two chairs tip onto their sides. The central notebook desk and the route to the hallway door retain their authored positions. Returning to World A restores the chairs.
+
+### World B hallway and rooftop dressing
+Three spills of library books and card boxes sit along the corridor edges. On the rooftop two peripheral benches, three pots and the watering can have alternate poses. The notebook bench, stair exits and five repair pickups retain their original positions. The rooftop movement check passed 16 waypoints across both worlds. Live progress-board update pending (HTTP 401).
+
+### School wall clock
+Modeled a 44 cm school clock with a slate rim, enamel dial and three fixed hands in Blender. One clock hangs above the classroom board, with no gameplay collider. Source: Art/SchoolClock/Blend. Preview: Docs/Previews/SchoolWallClock.png. Progress-board publication pending.
