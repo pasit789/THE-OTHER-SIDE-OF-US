@@ -11,6 +11,18 @@ public class HallwayPlayer : MonoBehaviour
     [SerializeField] private GameObject worldBScenery;
     [SerializeField] private GameObject[] worldAGardenProps;
 
+    [SerializeField, TextArea] private string talkLine;
+    [SerializeField, TextArea] private string memoryLine;
+    [SerializeField, TextArea] private string peacefulEnding;
+    [SerializeField, TextArea] private string forceEnding;
+    public string EndingLine(bool peace) => (peace ? peacefulEnding : forceEnding) ?? "";
+    public string BattleLine(EchoBattle.Move move) => move switch
+    {
+        EchoBattle.Move.Talk => talkLine ?? "",
+        EchoBattle.Move.Memory => memoryLine ?? "",
+        _ => ""
+    };
+
     private CharacterController controller;
     private PrototypeThirdPerson movement;
     private bool otherWorld;
@@ -60,6 +72,7 @@ public class HallwayPlayer : MonoBehaviour
 
     private void Start()
     {
+        gameObject.AddComponent<EchoDirector>();
         view = playerCamera.GetComponent<Camera>();
         movement = PrototypeThirdPerson.Attach(controller, view);
         sceneLights = FindObjectsByType<Light>();
@@ -104,6 +117,10 @@ public class HallwayPlayer : MonoBehaviour
         RenderSettings.ambientLight = otherWorld ? new Color(.15f, .2f, .4f) : originalAmbientLight;
         view.clearFlags = otherWorld ? CameraClearFlags.SolidColor : originalClearFlags;
         view.backgroundColor = otherWorld ? new Color(.05f, .08f, .2f) : originalBackground;
+        RenderSettings.fog = otherWorld;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = view.backgroundColor;
+        RenderSettings.fogDensity = .033f;
         if (puzzle != null) puzzle.RefreshWorld();
         if (repair != null) repair.Refresh();
     }
@@ -126,7 +143,7 @@ public class HallwayPlayer : MonoBehaviour
 
     private void Update()
     {
-        if (SceneFadeTransition.IsTransitioning) return;
+        if (EchoDirector.Busy || SceneFadeTransition.IsTransitioning) return;
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
         if (notebookChoice != null)
@@ -135,7 +152,7 @@ public class HallwayPlayer : MonoBehaviour
             else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame) CloseNotebook(false);
             return;
         }
-        lookingAtNotebook = Cursor.lockState == CursorLockMode.Locked && !(repair != null && repair.Open)
+        lookingAtNotebook = Exploring && (Application.isBatchMode || Cursor.lockState == CursorLockMode.Locked) && !(repair != null && repair.Open)
             && PrototypeThirdPerson.InteractionRay(view, out var hit) && hit.collider == notebook;
         if (lookingAtNotebook && keyboard.eKey.wasPressedThisFrame)
         {
@@ -151,8 +168,10 @@ public class HallwayPlayer : MonoBehaviour
         movement.Tick(keyboard);
     }
 
-    private static void SetCursor(bool locked)
+    public bool Exploring { get; private set; }
+    private void SetCursor(bool locked)
     {
+        Exploring = locked;
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;
     }
@@ -161,7 +180,7 @@ public class HallwayPlayer : MonoBehaviour
 
     private void OnGUI()
     {
-        if (SceneFadeTransition.IsTransitioning) return;
+        if (EchoDirector.Busy || SceneFadeTransition.IsTransitioning) return;
         if (repair != null && repair.Open) return;
         if (notebookChoice != null)
         {

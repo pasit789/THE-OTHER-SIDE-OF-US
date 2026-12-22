@@ -327,3 +327,13 @@ Three spills of library books and card boxes sit along the corridor edges. On th
 
 ### School wall clock
 Modeled a 44 cm school clock with a slate rim, enamel dial and three fixed hands in Blender. One clock hangs above the classroom board, with no gameplay collider. Source: Art/SchoolClock/Blend. Preview: Docs/Previews/SchoolWallClock.png. Progress-board publication pending.
+
+### Two-encounter prototype
+Start in Classroom_Prototype. Read Reply in B for one Memory use per encounter. The first notebook crossing grants one affection point. Repair the wall, approach the stairs in B, then approach the central rooftop bench in B. A peaceful first encounter adds two trust points. Both values contribute to initial boss calm. Battle text is editable on the HallwayPlayer component in each scene (Talk Line / Memory Line). Authored lines remain pending.
+F5 saves exploration to one local slot. Repair and wins autosave. Continue restores scene entry and progress, not exact position. Batch tests use a separate slot.
+Blender sources are in Art/Echoes/Blend. Motion uses runtime transforms. CheckEchoDemo tested combat rules. EchoPlayCheck staged a repaired wall and unlocked memory, entered both fights, resolved them peacefully and reloaded rooftop progress. Full manual route, timing, art and live board update pending.
+
+### Rooftop endings
+The final boss outcome determines the ending. Calm dissolves the mask in warm light and returns exploration to A. Force scatters fragments over the dark roof and keeps the player in B. The rooftop Player > HallwayPlayer fields Peaceful Ending and Force Ending are blank for the writer. Talk Line and Memory Line are per-scene fields.
+Both Blender rigs use weighted meshes and runtime bone motion. Each command has a synthesized sound and light response. See Docs/Previews/Echo*.png for Unity camera captures.
+Unity Play Mode passed both boss outcomes and post-ending world reloads with staged puzzle completion. Separate movement checks passed the classroom-library round trip with notebook choices and the rooftop stair round trip in A. A timed human run including the repair minigame and listening review remain pending. The tracker showed the monster row complete. Combat, sound and publication updates still need confirmation after the browser session disconnected.

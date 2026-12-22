@@ -48,6 +48,3 @@ public static class InstallSchoolClock
         Debug.Log("CLOCK_INSTALLED Classroom " + bounds);
     }
 }
-}
-    }
-}

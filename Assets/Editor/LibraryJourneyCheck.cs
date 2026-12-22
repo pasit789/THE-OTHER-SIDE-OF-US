@@ -67,6 +67,7 @@ public static class LibraryJourneyCheck
         owner=UnityEngine.Object.FindAnyObjectByType<ClassroomPrototype>();
         if (!owner) owner=controller.GetComponent<HallwayPlayer>();
         if (owner) owner.enabled=false;
+        if (owner is HallwayPlayer) owner.SendMessage("SetCursor",true);
         var door=controller.GetComponent<PrototypeDoorTravel>();
         if (door) door.enabled=false;
     }

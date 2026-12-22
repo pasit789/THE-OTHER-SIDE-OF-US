@@ -59,7 +59,8 @@ public class ClassroomPrototype : MonoBehaviour
 
     private int dialogue;
     private string notebookChoice;
-    private static bool messageSent;
+    public static bool MessageSent { get; set; }
+    private static bool messageSent { get => MessageSent; set => MessageSent = value; }
     private Collider focus;
     private GUIStyle textStyle;
     private GUIStyle buttonStyle;
@@ -70,6 +71,7 @@ public class ClassroomPrototype : MonoBehaviour
     private void Start()
     {
         if (player == null) BuildClassroom();
+        gameObject.AddComponent<EchoDirector>();
         otherWorld = PrototypeProgress.OtherWorld;
         CaptureChairPoses();
         movement = PrototypeThirdPerson.Attach(player, view);
@@ -139,7 +141,7 @@ public class ClassroomPrototype : MonoBehaviour
 
     private void Update()
     {
-        if (SceneFadeTransition.IsTransitioning) return;
+        if (EchoDirector.Busy || SceneFadeTransition.IsTransitioning) return;
         var keys=Keyboard.current;
         if(keys==null || player==null) return;
         if(keys.escapeKey.wasPressedThisFrame)
@@ -153,7 +155,7 @@ public class ClassroomPrototype : MonoBehaviour
             else if(keys.digit2Key.wasPressedThisFrame) Choose(2);
             return;
         }
-        if(Cursor.lockState!=CursorLockMode.Locked) return;
+        if(!exploring || (!Application.isBatchMode && Cursor.lockState!=CursorLockMode.Locked)) return;
         movement.Tick(keys);
         focus=null;
         if(PrototypeThirdPerson.InteractionRay(view,out var hit))
@@ -164,6 +166,7 @@ public class ClassroomPrototype : MonoBehaviour
         if(focus!=null && keys.eKey.wasPressedThisFrame)
         {
             dialogue=focus.name=="Other student"?3:focus.name=="Reply"?4:1;
+            if (dialogue == 4) DemoCheckpoint.Current.memory = true;
             if (dialogue == 1) notebookChoice = PrototypeProgress.OpenNotebook();
             LockCursor(false);
         }
@@ -200,6 +203,7 @@ public class ClassroomPrototype : MonoBehaviour
     {
         if(dialogue==1 && choice==1)
         {
+            if (!messageSent) DemoCheckpoint.Current.affection++;
             messageSent=true;
             otherWorld = !otherWorld;
             PrototypeProgress.OtherWorld = otherWorld;
@@ -209,14 +213,17 @@ public class ClassroomPrototype : MonoBehaviour
         LockCursor(true);
     }
 
-    private static void LockCursor(bool locked)
+    private bool exploring;
+    private void LockCursor(bool locked)
     {
+        exploring = locked;
         Cursor.lockState=locked?CursorLockMode.Locked:CursorLockMode.None;
         Cursor.visible=!locked;
     }
 
     private void OnGUI()
     {
+        if (EchoDirector.Busy) return;
         if(textStyle==null)
         {
             var font=Font.CreateDynamicFontFromOSFont(new[]{"Tahoma","Arial"},22);

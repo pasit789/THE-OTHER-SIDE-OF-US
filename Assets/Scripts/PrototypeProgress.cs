@@ -4,11 +4,11 @@ using UnityEngine;
 public static class PrototypeProgress
 {
     public static bool OtherWorld { get; set; }
-    private static bool notebookRead;
+    public static bool NotebookRead {get; set;}
     public static string OpenNotebook()
     {
-        string label = notebookRead ? (OtherWorld ? "กลับโลกเดิม" : "ข้ามไปอีกโลก") : "พลิกไปอีกหน้า";
-        notebookRead = true;
+        string label = NotebookRead ? (OtherWorld ? "กลับโลกเดิม" : "ข้ามไปอีกโลก") : "พลิกไปอีกหน้า";
+        NotebookRead = true;
         return label;
     }
 
@@ -21,7 +21,7 @@ public static class PrototypeProgress
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reset()
     {
-        notebookRead = false;
+        NotebookRead = false;
         OtherWorld = false;
         LightRequestRead = false;
         HallwayLightsSolved = false;

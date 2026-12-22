@@ -11,6 +11,21 @@ public sealed class DeskRepair : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetJob() { collected = fitted = nails = 0; targetCenter = 0; }
 
+    public static void Capture(DemoCheckpoint data)
+    {
+        data.pieces = collected;
+        data.fitted = fitted;
+        data.nails = nails;
+    }
+
+    public static void Restore(DemoCheckpoint data)
+    {
+        collected = data.pieces;
+        fitted = data.fitted;
+        nails = data.nails;
+        if (fitted == Complete && nails < 3) PickTarget();
+    }
+
     public bool Open { get; private set; }
     Camera view;
     const int FragmentCount = 5;
@@ -126,7 +141,7 @@ public sealed class DeskRepair : MonoBehaviour
                     nails++;
                     feedback="ผนึกคลายแล้ว";
                     start=Time.unscaledTime;
-                    if(nails==3) { Close(); Refresh(); }
+                    if(nails==3) { Close(); Refresh(); DemoCheckpoint.Save(); }
                     else PickTarget();
                 }
                 else feedback="พลาดจังหวะ ลองเคาะอีกครั้ง";
@@ -198,13 +213,13 @@ public sealed class DeskRepair : MonoBehaviour
     }
     void OnGUI()
     {
-        if(!view || SceneFadeTransition.IsTransitioning)return;
+        if(EchoDirector.Busy || !view || SceneFadeTransition.IsTransitioning)return;
         var style=new GUIStyle(GUI.skin.label){font=thai,fontSize=19,alignment=TextAnchor.MiddleCenter};
         if(!Open)
         {
             int count = 0;
             for (int i=0; i<FragmentCount; i++) count += (collected >> i) & 1;
-            string objective=nails==3?"ผนึกเปิดแล้ว ขึ้นบันไดได้":collected==Complete?"นำเศษกำแพงไปประกอบที่ผนึกหน้าบันได":"ค้นหาเศษกำแพงในโถงทางเดินโลก B  "+count+"/5";
+            string objective=nails==3?(DemoCheckpoint.Current.stage == 0 ? "กลับโลก B แล้วสำรวจหน้าบันได" : "ขึ้นบันไดไปดาดฟ้า"):collected==Complete?"นำเศษกำแพงไปประกอบที่ผนึกหน้าบันได":"ค้นหาเศษกำแพงในโถงทางเดินโลก B  "+count+"/5";
             float width = Mathf.Min(410, Screen.width * .46f);
             Rect hud = new Rect(Screen.width - width - 12, 12, width, 76);
             Fill(hud,new Color(.05f,.07f,.08f,.92f));
