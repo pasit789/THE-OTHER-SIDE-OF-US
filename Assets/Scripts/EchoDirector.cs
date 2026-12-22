@@ -75,7 +75,9 @@ public class EchoDirector : MonoBehaviour
         if (!visible) return;
         Vector3 delta = transform.position - anchor;
         delta.y = 0;
-        if (delta.magnitude > (boss ? 3.6f : 1.7f) || !player.Exploring) return;
+        // The central bench stops the controller 3.7 metres from the mask.
+        float encounterRadius = boss ? 4.2f : 1.7f;
+        if (delta.sqrMagnitude > encounterRadius * encounterRadius || !player.Exploring) return;
         battle = new EchoBattle(boss, Data.trust + Data.affection);
         sky = view.backgroundColor;
         ambient = RenderSettings.ambientLight;

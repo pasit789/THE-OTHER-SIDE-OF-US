@@ -28,6 +28,7 @@ public class HallwayPlayer : MonoBehaviour
     private bool otherWorld;
     private HallwayLightPuzzle puzzle;
     private DeskRepair repair;
+    private LibraryMemories library;
     public bool IsOtherWorld => otherWorld;
     private Camera view;
     private Collider notebook;
@@ -94,6 +95,8 @@ public class HallwayPlayer : MonoBehaviour
         PlaceNotebook();
         SetCursor(true);
         if (gameObject.scene.name == "Hallway_Prototype") {
+            library = gameObject.AddComponent<LibraryMemories>();
+            library.Setup();
             repair = gameObject.AddComponent<DeskRepair>();
             repair.Setup(view);
             HallwayWanderer.SpawnCrowd(this);
@@ -123,13 +126,14 @@ public class HallwayPlayer : MonoBehaviour
         RenderSettings.fogDensity = .033f;
         if (puzzle != null) puzzle.RefreshWorld();
         if (repair != null) repair.Refresh();
+        if (library) library.Refresh();
     }
 
     public bool TrySwitchWorld()
     {
         if (SceneFadeTransition.IsTransitioning) return false;
         bool target = !otherWorld;
-        if (repair != null && repair.Open) return false;
+        if ((repair != null && repair.Open) || (library && library.Open)) return false;
         if (puzzle != null && !puzzle.CanSwitchTo(target, controller))
         {
             repair?.WarnGateOverlap();
@@ -146,9 +150,16 @@ public class HallwayPlayer : MonoBehaviour
         if (EchoDirector.Busy || SceneFadeTransition.IsTransitioning) return;
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
+        if (library && library.Open)
+        {
+            library.Handle(keyboard);
+            if (!library.Open) SetCursor(true);
+            return;
+        }
         if (notebookChoice != null)
         {
-            if (keyboard.digit1Key.wasPressedThisFrame) CloseNotebook(true);
+            if (library && library.Ready && keyboard.digit3Key.wasPressedThisFrame) BeginLibrary();
+            else if (keyboard.digit1Key.wasPressedThisFrame) CloseNotebook(true);
             else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame) CloseNotebook(false);
             return;
         }
@@ -160,6 +171,7 @@ public class HallwayPlayer : MonoBehaviour
             SetCursor(false);
             return;
         }
+        if (library && Exploring && !repair.Open && library.Search(view,keyboard)) return;
         if (repair != null && repair.HandleInput(keyboard)) return;
         if (keyboard.escapeKey.wasPressedThisFrame)
             SetCursor(Cursor.lockState != CursorLockMode.Locked);
@@ -178,25 +190,42 @@ public class HallwayPlayer : MonoBehaviour
 
     private void OnDisable() => SetCursor(false);
 
+    private void BeginLibrary()
+    {
+        notebookChoice = null;
+        library.Begin();
+    }
+
     private void OnGUI()
     {
         if (EchoDirector.Busy || SceneFadeTransition.IsTransitioning) return;
         if (repair != null && repair.Open) return;
+                if (notebookText == null)
+        {
+            var font = Font.CreateDynamicFontFromOSFont(new[]{"Tahoma","Arial"},20);
+            notebookText = new GUIStyle(GUI.skin.label){font=font,fontSize=20,wordWrap=true};
+            notebookButton = new GUIStyle(GUI.skin.button){font=font,fontSize=20};
+        }
+        if (library && notebookChoice == null && (Exploring || library.Open))
+        {
+            bool wasOpen = library.Open;
+            library.Draw(view,notebookText,notebookButton);
+            if (wasOpen)
+            {
+                if (!library.Open) SetCursor(true);
+                return;
+            }
+        }
         if (notebookChoice != null)
         {
-            if (notebookText == null)
-            {
-                var font = Font.CreateDynamicFontFromOSFont(new[]{"Tahoma","Arial"}, 20);
-                notebookText = new GUIStyle(GUI.skin.label){ font = font, fontSize = 20, wordWrap = true };
-                notebookButton = new GUIStyle(GUI.skin.button){ font = font, fontSize = 20 };
-            }
-            float width = Mathf.Min(680, Screen.width - 32);
+float width = Mathf.Min(680, Screen.width - 32);
             float textHeight = notebookText.CalcHeight(new GUIContent(notebookLine), width - 16);
             float height = Mathf.Max(120, textHeight + 52);
             GUILayout.BeginArea(new Rect((Screen.width - width) / 2, Screen.height - height - 20, width, height), GUI.skin.box);
             GUILayout.Label(notebookLine, notebookText);
             GUILayout.BeginHorizontal();
             if (GUILayout.Button(notebookChoice, notebookButton)) CloseNotebook(true);
+            if (library && library.Ready && GUILayout.Button("3 · เรียงความทรงจำ",notebookButton)) BeginLibrary();
             if (GUILayout.Button("ปิดสมุด", notebookButton)) CloseNotebook(false);
             GUILayout.EndHorizontal();
             GUILayout.EndArea();

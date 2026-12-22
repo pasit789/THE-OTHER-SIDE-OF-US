@@ -5,6 +5,8 @@ public class DemoCheckpoint
 {
     public int stage, trust, affection, pieces, fitted, nails;
     public bool other, read, sent, memory, peaceful;
+    public int libraryCards;
+    public bool librarySolved;
     public string scene;
     static string Key => Application.isBatchMode ? "SchoolDemo.batch" : "SchoolDemo.v1";
     public static DemoCheckpoint Current { get; private set; } = new();

@@ -27,6 +27,8 @@ public sealed class DeskRepair : MonoBehaviour
     }
 
     public bool Open { get; private set; }
+    LibraryMemories library;
+    HallwayPlayer player;
     Camera view;
     const int FragmentCount = 5;
     const int Complete = (1 << FragmentCount) - 1;
@@ -57,6 +59,8 @@ public sealed class DeskRepair : MonoBehaviour
     public void Setup(Camera camera)
     {
         view = camera;
+        library = GetComponent<LibraryMemories>();
+        player = GetComponent<HallwayPlayer>();
         var oldPlank = GameObject.Find("Loose repair plank");
         if (oldPlank) oldPlank.SetActive(false);
         var floor = GameObject.Find("Module 0,6").transform.Find("Floor");
@@ -150,15 +154,16 @@ public sealed class DeskRepair : MonoBehaviour
             return true;
         }
         prompt=null;
-        if(Cursor.lockState!=CursorLockMode.Locked || nails==3) return false;
+        if(nails==3 || !player.Exploring) return false;
         if(!PrototypeThirdPerson.InteractionRay(view,out var hit)) return false;
         var item=hit.collider.gameObject;
         bool atWall = item == barrier;
         int fragment = System.Array.IndexOf(fragments,item);
         if (!atWall && fragment < 0) return false;
-        prompt = !atWall || collected == Complete ? hit.collider : null;
+        bool canRepair = collected == Complete && DemoCheckpoint.Current.librarySolved;
+        prompt = !atWall || canRepair ? hit.collider : null;
         if (!keys.eKey.wasPressedThisFrame) return false;
-        if (atWall && collected == Complete)
+        if (atWall && canRepair)
         {
             Open=true;
             Cursor.lockState=CursorLockMode.None;
@@ -186,16 +191,16 @@ public sealed class DeskRepair : MonoBehaviour
     }
 
     float Beat() => Mathf.PingPong((Time.unscaledTime - start) * sweepSpeeds[nails], 1);
-    void Drag()
+    void Drag(EventType type, int button, Vector2 position)
     {
-        var input = Event.current;
-        pointer = input.mousePosition;
-        if(input.type == EventType.MouseDown && input.button == 0)
+
+        pointer = position;
+        if(type == EventType.MouseDown && button == 0)
             for(int i=0;i<FragmentCount;i++)
                 if((fitted & (1<<i))==0 && new Rect(tray[i]-Vector2.one*33,Vector2.one*66).Contains(pointer)) dragging=i;
         if(dragging<0)return;
-        if(input.type == EventType.MouseDown && input.button == 1) angles[dragging]=(angles[dragging]+90)%180;
-        if(input.type != EventType.MouseUp || input.button != 0)return;
+        if(type == EventType.MouseDown && button == 1) angles[dragging]=(angles[dragging]+90)%180;
+        if(type != EventType.MouseUp || button != 0)return;
         if(Vector2.Distance(pointer,slots[dragging])<32 && angles[dragging]==(dragging%2)*90)
         {
             fitted |= 1<<dragging;
@@ -213,13 +218,15 @@ public sealed class DeskRepair : MonoBehaviour
     }
     void OnGUI()
     {
-        if(EchoDirector.Busy || !view || SceneFadeTransition.IsTransitioning)return;
+        if(EchoDirector.Busy || !view || SceneFadeTransition.IsTransitioning || library.Open)return;
         var style=new GUIStyle(GUI.skin.label){font=thai,fontSize=19,alignment=TextAnchor.MiddleCenter};
         if(!Open)
         {
             int count = 0;
             for (int i=0; i<FragmentCount; i++) count += (collected >> i) & 1;
             string objective=nails==3?(DemoCheckpoint.Current.stage == 0 ? "กลับโลก B แล้วสำรวจหน้าบันได" : "ขึ้นบันไดไปดาดฟ้า"):collected==Complete?"นำเศษกำแพงไปประกอบที่ผนึกหน้าบันได":"ค้นหาเศษกำแพงในโถงทางเดินโลก B  "+count+"/5";
+            if (nails < 3 && !DemoCheckpoint.Current.librarySolved && (collected == Complete || transform.position.z > 26))
+                objective = library.Objective;
             float width = Mathf.Min(410, Screen.width * .46f);
             Rect hud = new Rect(Screen.width - width - 12, 12, width, 76);
             Fill(hud,new Color(.05f,.07f,.08f,.92f));
@@ -235,7 +242,11 @@ public sealed class DeskRepair : MonoBehaviour
         Fill(new Rect(0,0,Screen.width,Screen.height),new Color(.03f,.04f,.05f,.92f));
         var previous=GUI.matrix;
         GUI.matrix=Matrix4x4.TRS(Origin,Quaternion.identity,new Vector3(Scale,Scale,1));
-        if (fitted != Complete) Drag();
+        if (fitted != Complete)
+        {
+            var input = Event.current;
+            Drag(input.type, input.button, input.mousePosition);
+        }
         Fill(new Rect(0,0,Width,Height),new Color(.14f,.18f,.19f));
         GUI.Label(new Rect(10,8,600,45),fitted==Complete?"เคาะปลดผนึก   "+nails+" / 3":"ประกอบเศษกำแพงตามรอยสลัก",style);
         GUI.Label(new Rect(5,54,610,40),fitted==Complete?"กด Space เมื่อขีดสีขาวอยู่ในช่องสีเขียว":"ลากเศษกำแพงด้วยคลิกซ้าย • คลิกขวาขณะลากเพื่อหมุน",style);

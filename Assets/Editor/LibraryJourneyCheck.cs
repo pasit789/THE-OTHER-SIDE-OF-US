@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>Opt-in integration check from the authored classroom spawn, without teleporting the player.</summary>
 [InitializeOnLoad]
-public static class LibraryJourneyCheck
+public static partial class LibraryJourneyCheck
 {
     private static readonly Queue<Func<bool>> steps = new Queue<Func<bool>>();
     private static readonly List<string> results = new List<string>();
@@ -83,14 +83,15 @@ public static class LibraryJourneyCheck
             if (!initialized) {
                 Application.runInBackground=true;
                 keyboard=InputSystem.AddDevice<Keyboard>();
-                BuildSteps();initialized=true;deadline=EditorApplication.timeSinceStartup+30;
+                if (Timed) BuildDemo(); else BuildSteps();
+                initialized=true;deadline=EditorApplication.timeSinceStartup+30;
                 Pass("Started at authored classroom spawn "+controller.transform.position);
             }
             if(EditorApplication.timeSinceStartup>deadline) throw new Exception("Movement/action timeout at "+controller.transform.position);
             if(controller.transform.position.y<-.3f) throw new Exception("Fell below floor");
             if(!steps.Peek()())return;
             steps.Dequeue();deadline=EditorApplication.timeSinceStartup+30;
-            if(steps.Count==0){Pass("JOURNEY_PASS: classroom-library-classroom, notebook choices, Q disabled, no player teleports");Finish(0);}
+            if(steps.Count==0){Pass(Timed ? "DEMO_PASS" : "JOURNEY_PASS: classroom-library-classroom, notebook choices, Q disabled, no player teleports");Finish(0);}
         } catch(Exception e){Debug.LogException(e);results.Add("FAIL: "+e);Finish(1);}
     }
 
@@ -139,10 +140,11 @@ public static class LibraryJourneyCheck
         if(!controller.GetComponent<PrototypeDoorTravel>().TryTravel())throw new Exception("Door rejected: "+name);
         controller=null;owner=null;motor=null;Pass("Door travel "+name);
     }
-    private static void Pass(string text){results.Add(text);Debug.Log("LIBRARY_JOURNEY "+text);}
+    private static void Pass(string text){if (Timed) text = $"{EditorApplication.timeSinceStartup-startTime:F2}s {text}"; results.Add(text);Debug.Log("LIBRARY_JOURNEY "+text);}
     private static void Finish(int code)
     {
-        Directory.CreateDirectory("Docs/Previews");File.WriteAllLines("Docs/Previews/Library-JourneyCheck.txt",results);
+        Directory.CreateDirectory("Docs/Previews");File.WriteAllLines(Timed ? "Docs/Previews/DemoTiming.txt" : "Docs/Previews/Library-JourneyCheck.txt",results);
+        SessionState.SetBool("TimedDemo",false);
         SessionState.SetBool("LibraryJourney",false);
         if(keyboard!=null)InputSystem.RemoveDevice(keyboard);
         EditorApplication.Exit(code);

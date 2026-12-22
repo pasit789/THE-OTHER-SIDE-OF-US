@@ -1,0 +1,56 @@
+0.00s Started at authored classroom spawn (0.00, 0.10, -5.00)
+0.53s Walk Classroom_Prototype (1.17, 0.08, -5.00)
+1.64s Walk Classroom_Prototype (1.30, 0.08, -1.13)
+1.64s Notebook Note: พลิกไปอีกหน้า / Digit1 / world B=True
+1.64s Memory
+2.71s Walk Classroom_Prototype (1.30, 0.08, -4.87)
+3.63s Walk Classroom_Prototype (4.47, 0.08, -5.48)
+3.64s Door travel Door
+4.35s Walk Hallway_Prototype (-0.05, 0.08, 2.88)
+4.35s Picked up I
+4.63s Walk Hallway_Prototype (-0.01, 0.08, 3.87)
+6.88s Walk Hallway_Prototype (7.87, 0.08, 4.00)
+7.99s Walk Hallway_Prototype (8.00, 0.08, 7.87)
+7.99s Picked up II
+9.06s Walk Hallway_Prototype (8.00, 0.08, 4.13)
+13.02s Walk Hallway_Prototype (21.87, 0.08, 4.00)
+13.02s Picked up III
+13.59s Walk Hallway_Prototype (23.87, 0.08, 4.00)
+15.84s Walk Hallway_Prototype (24.00, 0.08, 11.87)
+18.09s Walk Hallway_Prototype (31.87, 0.08, 12.00)
+20.06s Walk Hallway_Prototype (32.00, 0.08, 18.87)
+20.06s Picked up IV
+21.98s Walk Hallway_Prototype (32.00, 0.08, 12.13)
+26.52s Walk Hallway_Prototype (16.13, 0.08, 12.00)
+29.62s Walk Hallway_Prototype (16.00, 0.08, 22.87)
+29.62s Picked up V
+30.91s Walk Hallway_Prototype (16.00, 0.08, 27.37)
+32.06s Walk Hallway_Prototype (12.13, 0.08, 28.46)
+32.06s Library card 0
+34.27s Walk Hallway_Prototype (19.87, 0.08, 28.50)
+34.28s Library card 2
+34.77s Walk Hallway_Prototype (18.13, 0.08, 28.50)
+36.48s Walk Hallway_Prototype (18.00, 0.08, 34.47)
+36.73s Walk Hallway_Prototype (18.87, 0.08, 34.58)
+36.73s Notebook World notebook: กลับโลกเดิม / Digit1 / world B=False
+37.56s Walk Hallway_Prototype (19.93, 0.08, 33.39)
+37.56s Library card 1
+39.79s Walk Hallway_Prototype (12.13, 0.08, 33.50)
+39.79s Library card 3
+41.74s Walk Hallway_Prototype (18.87, 0.08, 34.58)
+41.75s Library solved after one wrong order
+41.75s Notebook World notebook: ข้ามไปอีกโลก / Digit1 / world B=True
+41.96s Walk Hallway_Prototype (18.13, 0.08, 34.60)
+43.95s Walk Hallway_Prototype (18.00, 0.08, 27.63)
+44.49s Walk Hallway_Prototype (16.13, 0.08, 27.51)
+46.59s Walk Hallway_Prototype (16.00, 0.08, 20.13)
+51.13s Walk Hallway_Prototype (0.13, 0.08, 20.00)
+51.67s Walk Hallway_Prototype (0.01, 0.08, 21.87)
+51.67s Start assembly
+53.24s Wall cleared
+53.64s Encounter 1
+54.99s Peaceful win 1
+58.27s Roof reached
+61.93s Encounter 2
+66.78s Peaceful win 2
+66.78s DEMO_PASS
